@@ -30,3 +30,36 @@ export interface OverviewResponse {
   kpis: KpiItem[];
   records: OperationRecord[];
 }
+
+export interface MessageResponse {
+  id: number;
+  type: string;
+  typeLabel: string;
+  title: string;
+  content: string;
+  sender: string;
+  createdAt: string;
+  isRead: boolean;
+}
+
+export interface MessageListResponse {
+  content: MessageResponse[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+}
+
+export interface UnreadCountResponse {
+  total: number;
+  announcementCount: number;
+  reminderCount: number;
+}
+
+export interface SendMessageRequest {
+  type: string;
+  title: string;
+  content: string;
+  targetUsername?: string;
+  sender: string;
+}
